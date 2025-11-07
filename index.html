@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tu Voz Importa — Reporta Bullying</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo-container">
+        <img src="logo_colegio.png" alt="Logo escolar" class="logo-img">
+        <h1 class="logo-text">Conecta Seguro</h1>
+      </div>
+      <nav class="nav">
+        <a href="#home">Inicio</a>
+        <a href="#report">Reportar</a>
+        <a href="#orientador">Orientador</a>
+        <a href="#recursos">Recursos</a>
+        <button id="adminBtn" class="btn ghost">Panel Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h2>Rompe el silencio. Reporta el bullying de forma anónima.</h2>
+          <p>Tu reporte será recibido por el equipo de orientación escolar. Si necesitas atención inmediata, utiliza el botón de emergencia.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#report">Reportar un caso</a>
+            <a class="btn outline" href="#orientador">Hablar con un orientador</a>
+          </div>
+        </div>
+        <div class="hero-illustration" aria-hidden="true">
+          <svg width="300" height="220" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="20" width="280" height="180" rx="12" fill="#EAF7FF" />
+            <circle cx="80" cy="90" r="28" fill="#BEE7DB"/>
+            <circle cx="180" cy="70" r="28" fill="#CFE9FF"/>
+            <rect x="50" y="150" width="200" height="12" rx="6" fill="#D3EAF7"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Report Section -->
+    <section id="report" class="section container">
+      <h3>Reportar un caso (anónimo)</h3>
+      <p class="muted">Completa la información para que el equipo de orientación pueda actuar. No se solicita identidad.</p>
+
+      <form id="reportForm" class="card form-card" autocomplete="off">
+        <label>
+          Tipo de acoso
+          <select id="type" required>
+            <option value="">Selecciona...</option>
+            <option value="Físico">Físico</option>
+            <option value="Verbal">Verbal</option>
+            <option value="Cibernético">Cibernético</option>
+            <option value="Psicológico">Psicológico</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </label>
+
+        <label>
+          Descripción (sé lo más claro posible)
+          <textarea id="description" rows="6" placeholder="Qué ocurrió, dónde y cuándo..." required></textarea>
+        </label>
+
+        <label class="file-label">
+          Adjuntar evidencia (opcional)
+          <input id="evidence" type="file" accept="image/*,video/*" />
+          <small class="muted">Imágenes o videos. Se guarda solo localmente (no se sube).</small>
+        </label>
+
+        <div id="previewArea" class="preview-area" aria-hidden="true"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Enviar de forma anónima</button>
+          <button type="button" id="clearForm" class="btn ghost">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Orientador / Chat -->
+    <section id="orientador" class="section alt container">
+      <h3>Conecta con un orientador</h3>
+      <p class="muted">Chat de apoyo — uso demo. También puedes agendar una cita.</p>
+
+      <div class="layout-2col">
+        <div class="card chat-card">
+          <div id="chatWindow" class="chat-window" aria-live="polite"></div>
+
+          <form id="chatForm" class="chat-form" autocomplete="off">
+            <input id="chatInput" type="text" placeholder="Escribe aquí si necesitas hablar..." required />
+            <button class="btn primary" type="submit">Enviar</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h4>Agendar cita</h4>
+          <form id="appointmentForm" autocomplete="off">
+            <label>Fecha
+              <input id="apptDate" type="date" required />
+            </label>
+            <label>Hora
+              <input id="apptTime" type="time" required />
+            </label>
+            <div class="form-actions">
+              <button class="btn primary" type="submit">Solicitar cita</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recursos -->
+    <section id="recursos" class="section container">
+      <h3>Recursos de apoyo emocional</h3>
+      <div class="resources-grid">
+        <article class="card">
+          <h5>Cómo manejar el estrés</h5>
+          <p class="muted">Técnicas breves de respiración y autocuidado para momentos difíciles.</p>
+          <button class="btn text" data-toggle="resource" data-id="r1">Leer más</button>
+        </article>
+
+        <article class="card">
+          <h5>Refuerza tu autoestima</h5>
+          <p class="muted">Ejercicios y actividades para fortalecer la confianza.</p>
+          <button class="btn text" data-toggle="resource" data-id="r2">Leer más</button>
+        </article>
+
+        <article class="card">
+          <h5>Guía para testigos</h5>
+          <p class="muted">Qué hacer si presencias un caso de bullying.</p>
+          <button class="btn text" data-toggle="resource" data-id="r3">Leer más</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo">
+          <img src="logo_colegio.png" alt="Logo escolar" class="logo-footer">
+          <strong>Tu Voz Importa</strong>
+          <p class="muted">Servicio escolar de reportes anónimos y apoyo emocional.</p>
+        </div>
+        <div>
+          <p class="muted">Horario de atención: 24 horas (reportes). Para emergencias llamar al número de la institución.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="adminModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close" id="closeAdmin">&times;</button>
+      <h3>Panel Administrador (Demo)</h3>
+
+      <div id="adminAuth" class="card">
+        <p class="muted">Ingresa la contraseña demo para ver los reportes.</p>
+        <label>Contraseña
+          <input id="adminPass" type="password" placeholder="contraseña demo" />
+        </label>
+        <div class="form-actions">
+          <button id="loginAdmin" class="btn primary">Ingresar</button>
+          <button id="exportReports" class="btn ghost">Exportar JSON</button>
+        </div>
+      </div>
+
+      <div id="adminPanel" class="card" style="display:none;">
+        <h4>Reportes recibidos</h4>
+        <div id="reportsList" class="reports-list"></div>
+        <div class="form-actions">
+          <button id="closeAdmin2" class="btn ghost">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastWrap" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
